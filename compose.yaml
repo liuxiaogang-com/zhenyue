@@ -1,7 +1,7 @@
 name: yingge
 services:
   review:
-    image: zhenyue-drive:local
+    image: zhenyue:local
     build:
       context: .
       args:

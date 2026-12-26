@@ -19,11 +19,11 @@ ZhenYue is a self-hosted media library and review workspace for creative teams. 
 
 ## 开始使用
 
-准备 Linux 容器和 Docker Compose 2.24 或更新版本。可以[下载完整源码](https://github.com/liuxiaogang-com/zhenyue-drive/archive/refs/heads/main.zip)并解压，在含有 `compose.yaml` 的目录运行下面最后两条命令。使用 Git 时可直接执行整段命令。
+准备 Linux 容器和 Docker Compose 2.24 或更新版本。可以[下载完整源码](https://github.com/liuxiaogang-com/zhenyue/archive/refs/heads/main.zip)并解压，在含有 `compose.yaml` 的目录运行下面最后两条命令。使用 Git 时可直接执行整段命令。
 
 ```sh
-git clone --depth 1 https://github.com/liuxiaogang-com/zhenyue-drive.git
-cd zhenyue-drive
+git clone --depth 1 https://github.com/liuxiaogang-com/zhenyue.git
+cd zhenyue
 docker compose up -d --build
 docker compose ps
 ```
@@ -76,7 +76,7 @@ docker compose ps
 
 ## 数据与升级
 
-1.3 使用「帧阅 ZhenYue」品牌和 `zhenyue-drive:local` 镜像。为兼容旧版，沿用 Compose 项目名 `yingge`、默认卷 `yingge_media`、数据库名 `yingge.sqlite` 和云端对象前缀 `yingge/`，升级时请保留原路径与项目名。数据库、原始媒体、预览、上传临时文件和自动生成的凭据主密钥都位于容器的 `/data`。回收站中的素材继续占用空间。项目归档会暂停关联外链，恢复后有效链接可再次访问。
+本地构建的镜像名为 `zhenyue:local`。为兼容旧版，沿用 Compose 项目名 `yingge`、默认卷 `yingge_media`、数据库名 `yingge.sqlite` 和云端对象前缀 `yingge/`，升级时请保留原路径与项目名。数据库、原始媒体、预览、上传临时文件和自动生成的凭据主密钥都位于容器的 `/data`。回收站中的素材继续占用空间。项目归档会暂停关联外链，恢复后有效链接可再次访问。
 
 - 查看日志用 `docker compose logs --tail 100 review`。临时停止用 `docker compose stop`，再次启动用 `docker compose start`。不要使用带 `-v` 的 down 删除数据卷。
 - 备份时先停止服务，复制卷内所有数据到空目录，例如 `docker compose cp review:/data/. ./backup`。单独保管 `.env`、外部主密钥、独立媒体目录和云端对象。备份中可能有登录会话和敏感资料，请限制访问。备份后重新启动服务。恢复前确认数据卷为空且目录所有权正确。
