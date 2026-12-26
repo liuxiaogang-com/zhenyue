@@ -1,0 +1,22 @@
+name: Build and source package
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node --test tests/release.test.ts tests/auth.test.ts tests/download.test.ts tests/demo-links.test.ts tests/demo-showcase.test.ts tests/diagnostics.test.ts
+      - run: docker compose config --quiet
+      - run: unzip -tq dist/open-source/source.zip
+      - run: docker compose build review

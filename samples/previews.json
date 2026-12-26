@@ -1,0 +1,162 @@
+{
+  "summit.jpg": {
+    "width": 1920,
+    "height": 1243,
+    "fps": 0,
+    "duration": 0,
+    "qualities": [
+      "preview"
+    ],
+    "files": [
+      "preview.jpg",
+      "thumb.jpg"
+    ]
+  },
+  "skyline.jpg": {
+    "width": 1920,
+    "height": 1186,
+    "fps": 0,
+    "duration": 0,
+    "qualities": [
+      "preview"
+    ],
+    "files": [
+      "preview.jpg",
+      "thumb.jpg"
+    ]
+  },
+  "pacific.mp3": {
+    "width": 0,
+    "height": 0,
+    "fps": 0,
+    "duration": 6.627286,
+    "qualities": [
+      "preview"
+    ],
+    "files": [
+      "preview.m4a",
+      "thumb.png",
+      "wave.png"
+    ]
+  },
+  "horizon.mp4": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 22,
+    "qualities": [
+      "540p",
+      "720p",
+      "1080p"
+    ],
+    "files": [
+      "1080p.mp4",
+      "540p.mp4",
+      "720p.mp4",
+      "thumb.jpg"
+    ]
+  },
+  "sand.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "fps": 0,
+    "duration": 0,
+    "qualities": [
+      "preview"
+    ],
+    "files": [
+      "preview.jpg",
+      "thumb.jpg"
+    ]
+  },
+  "aurora.mp4": {
+    "width": 1536,
+    "height": 864,
+    "fps": 25,
+    "duration": 16.16,
+    "qualities": [
+      "540p",
+      "720p",
+      "864p"
+    ],
+    "files": [
+      "540p.mp4",
+      "720p.mp4",
+      "864p.mp4",
+      "thumb.jpg"
+    ]
+  },
+  "meadow.mp4": {
+    "width": 1280,
+    "height": 720,
+    "fps": 29.97002997002997,
+    "duration": 15.416,
+    "qualities": [
+      "540p",
+      "720p"
+    ],
+    "files": [
+      "540p.mp4",
+      "720p.mp4",
+      "thumb.jpg"
+    ]
+  },
+  "desert.mp4": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "duration": 17.2,
+    "qualities": [
+      "540p",
+      "720p"
+    ],
+    "files": [
+      "540p.mp4",
+      "720p.mp4",
+      "thumb.jpg"
+    ]
+  },
+  "ice.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "fps": 0,
+    "duration": 0,
+    "qualities": [
+      "preview"
+    ],
+    "files": [
+      "preview.jpg",
+      "thumb.jpg"
+    ]
+  },
+  "horizon-v1.mp4": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 22,
+    "qualities": [
+      "540p",
+      "720p",
+      "1080p"
+    ],
+    "files": [
+      "1080p.mp4",
+      "540p.mp4",
+      "720p.mp4",
+      "thumb.jpg"
+    ]
+  },
+  "coast.jpg": {
+    "width": 1920,
+    "height": 1397,
+    "fps": 0,
+    "duration": 0,
+    "qualities": [
+      "preview"
+    ],
+    "files": [
+      "preview.jpg",
+      "thumb.jpg"
+    ]
+  }
+}

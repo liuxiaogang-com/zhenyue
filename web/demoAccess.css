@@ -1,0 +1,298 @@
+.dx-page {
+  --dx-height: 46px;
+  --dx-space: 18px;
+  --dx-label: 13px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(420px, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  background: var(--bg);
+}
+
+.dx-cover {
+  margin: 14px 0 14px 14px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgb(4 10 17 / 55%), transparent 30%, transparent 65%, rgb(4 10 17 / 60%)),
+    url("/login.jpg") 49% center / cover no-repeat, var(--panel);
+  padding: clamp(28px, 3vw, 60px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.dx-brand { display: flex; align-items: center; gap: 14px; }
+.dx-brand .brand { width: 126px; height: auto; }
+.dx-brand span {
+  font-size: var(--dx-label);
+  color: #b8f9ff;
+  background: rgb(14 36 46 / 82%);
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-weight: 550;
+}
+.dx-caption { display: grid; gap: 5px; letter-spacing: .03em; }
+.dx-caption strong { font-weight: 550; }
+.dx-caption span { color: rgb(255 255 255 / 72%); font-size: var(--dx-label); }
+
+.dx-content {
+  display: flex;
+  overflow: auto;
+  min-height: 0;
+  padding: 40px 32px;
+  flex-direction: column;
+  overscroll-behavior: contain;
+}
+
+.dx-panel,
+.dx-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dx-space);
+  min-width: 0;
+}
+
+.dx-panel {
+  margin: auto;
+  flex: none;
+  width: min(100%, 368px);
+  overflow-wrap: anywhere;
+}
+.dx-panel h1 {
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: -.025em;
+  line-height: 1.33;
+}
+.dx-note { color: var(--muted); line-height: 1.65; }
+.dx-heading { display: grid; gap: 6px; margin-bottom: 4px; }
+.dx-heading > div, .dx-tools, .dx-field label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.dx-heading button,
+.dx-tools button {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-height: 44px;
+  font-size: var(--dx-label);
+  color: var(--muted);
+  border-radius: 6px;
+}
+
+.dx-heading button { color: var(--accent); }
+.dx-note strong { color: var(--text); font-weight: 550; font-variant-numeric: tabular-nums; }
+.dx-field { display: grid; gap: 7px; }
+.dx-field label, .dx-tools { font-size: var(--dx-label); font-weight: 500; color: var(--text); }
+.dx-entry { position: relative; }
+.dx-entry > span {
+  position: absolute;
+  inset: 0 auto 0 14px;
+  display: flex;
+  align-items: center;
+  color: var(--light);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.dx-entry .input {
+  background: var(--panel);
+  padding-inline: 54px var(--dx-height);
+  height: var(--dx-height);
+  transition: background-color .12s ease-out;
+}
+
+.dx-entry .input:focus { background: var(--raised); }
+.dx-entry .icon-btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: var(--muted);
+  width: var(--dx-height);
+  height: var(--dx-height);
+}
+.dx-digits {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.dx-digits span {
+  display: grid;
+  height: 56px;
+  place-items: center;
+  border-radius: var(--radius);
+  background: var(--panel);
+  font-size: 24px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+.dx-digits input,
+.dx-digits input:disabled {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: text;
+  font-size: 16px;
+}
+.dx-digits:focus-within .active { background: var(--raised); box-shadow: 0 0 0 1px var(--accent); }
+.dx-digits input:disabled ~ span { opacity: .55; }
+.dx-resend {
+  min-height: 44px;
+  margin-block: -8px;
+  align-self: center;
+  color: var(--accent);
+  font-size: var(--dx-label);
+  font-variant-numeric: tabular-nums;
+}
+.dx-resend:disabled { color: var(--muted); opacity: 1; }
+.dx-error { font-size: var(--dx-label); color: var(--danger); }
+.dx-form > .dx-error { margin-top: -6px; }
+.dx-tools { margin-block: -11px -10px; }
+.dx-tools button { gap: 5px; }
+.dx-challenge { display: grid; gap: 6px; }
+.dx-image, .dx-pending {
+  aspect-ratio: 320 / 128;
+  position: relative;
+  overflow: hidden;
+  background: var(--panel);
+  border-radius: var(--radius);
+}
+
+.dx-image { user-select: none; }
+.dx-image img { height: 100%; width: 100%; }
+.dx-image .dx-piece { position: absolute; top: 0; cursor: grab; touch-action: none; }
+.dx-image .dx-piece:active { cursor: grabbing; }
+.dx-pending {
+  padding: 12px;
+  box-sizing: border-box;
+  margin-bottom: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: var(--dx-label);
+}
+
+.dx-range {
+  height: 44px;
+  position: relative;
+  overflow: hidden;
+  background: var(--panel);
+  border-radius: var(--radius);
+  user-select: none;
+}
+
+.dx-range input {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  cursor: grab;
+  touch-action: none;
+  opacity: 0;
+}
+
+.dx-range input:active { cursor: grabbing; }
+.dx-range input:disabled { opacity: 0; cursor: wait; }
+.dx-range:focus-within { box-shadow: 0 0 0 1px var(--accent); }
+.dx-track, .dx-knob { position: absolute; inset-block: 0; pointer-events: none; }
+.dx-track { left: 0; background: rgb(90 228 240 / 14%); }
+.dx-knob {
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  background: #29434b;
+  border-radius: var(--radius);
+  transition: color .12s, background-color .12s;
+}
+
+.dx-range input:active ~ .dx-knob { color: #091725; background: var(--accent); }
+.dx-range input:disabled ~ .dx-knob { opacity: .55; }
+.dx-form .dx-submit { min-height: var(--dx-height); font-size: 15px; gap: 9px; }
+.dx-spin { animation: dx-spin .85s linear infinite; }
+@keyframes dx-spin { to { transform: rotate(360deg); } }
+
+.dx-limits {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: var(--sm);
+  line-height: 1.65;
+}
+.dx-limits p:first-child { color: var(--light); }
+.dx-panel .source-link { min-height: 44px; }
+.dx-preview .dx-heading { gap: 12px; }
+.dx-credentials { display: grid; gap: 3px; }
+.dx-credentials label {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 58px;
+  padding: 0 18px;
+  background: var(--panel);
+  color: var(--muted);
+  border-radius: 12px 12px 4px 4px;
+  font-size: 13px;
+}
+.dx-credentials label:last-child { border-radius: 4px 4px 12px 12px; }
+.dx-credentials label:focus-within { background: var(--raised); color: var(--accent); }
+.dx-credentials input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font: 550 17px/1.5 ui-monospace, monospace;
+}
+.dx-preview .dx-error button { color: var(--accent); }
+.dx-preview > .dx-note { font-size: 13px; }
+.dx-panel > .source-link, .dx-panel > .diagnostic-links { margin-block: -9px; }
+
+@media (hover: hover) {
+  .dx-heading button:enabled:hover, .dx-tools button:enabled:hover, .dx-resend:enabled:hover { color: var(--text); }
+  .dx-entry .input:not(:disabled):hover { background: var(--raised); }
+  .dx-range input:enabled:hover:not(:active) ~ .dx-knob { background: #345b64; }
+}
+
+@media (max-height: 800px) {
+  .dx-page { --dx-space: 14px; }
+  .dx-content { padding-block: 24px; }
+}
+
+@media (max-width: 767px) {
+  .dx-page {
+    display: block;
+    overflow: auto;
+    overscroll-behavior: contain;
+    --dx-space: 14px;
+  }
+  .dx-cover {
+    margin: 0;
+    min-height: calc(98px + env(safe-area-inset-top));
+    padding: calc(24px + env(safe-area-inset-top)) 24px 0;
+    border-radius: 0;
+    background-image: linear-gradient(180deg, rgb(3 8 16 / 52%), rgb(3 8 16 / 20%) 48%, var(--bg)), url("/login.jpg");
+    background-position: center 50%;
+  }
+  .dx-brand .brand { width: 108px; }
+  .dx-caption { display: none; }
+  .dx-content { padding: 4px 22px calc(24px + env(safe-area-inset-bottom)); overflow: visible; }
+  .dx-panel h1 { font-size: var(--title); }
+  .dx-heading { gap: 3px; margin-bottom: 2px; }
+  .dx-note { font-size: var(--dx-label); }
+  .dx-entry input { font-size: 16px; }
+}
+
+@media (max-width: 350px) {
+  .dx-content { padding-inline: 16px; }
+  .dx-heading button { font-size: var(--sm); }
+}

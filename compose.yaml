@@ -1,0 +1,22 @@
+name: yingge
+services:
+  review:
+    image: zhenyue-drive:local
+    build:
+      context: .
+      args:
+        DEBIAN_MIRROR: ${DEBIAN_MIRROR:-deb.debian.org}
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 30s
+    env_file:
+      - path: .env
+        required: false
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${WEB_PORT:-3278}:3278"
+    volumes:
+      - media:/data
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  media:

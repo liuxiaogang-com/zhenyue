@@ -1,0 +1,12 @@
+[
+  { "name": "越过地平线 · 先导片.mp4", "file": "horizon.mp4", "previous": "horizon-v1.mp4", "tags": ["先导片", "调色"] },
+  { "name": "蓝调时刻 · 天际线.jpg", "file": "skyline.jpg", "tags": ["城市", "夜景"] },
+  { "name": "风过沙脊.mp4", "file": "desert.mp4", "tags": ["航拍", "死亡谷"] },
+  { "name": "黑沙滩上的冰.jpg", "file": "ice.jpg", "tags": ["冰岛", "海岸"] },
+  { "name": "林间来客.mp4", "file": "meadow.mp4", "tags": ["野生动物", "优胜美地"] },
+  { "name": "雪线最后一束光.jpg", "file": "summit.jpg", "tags": ["雪山", "日落"] },
+  { "name": "南极光 · 轨道视角.mp4", "file": "aurora.mp4", "tags": ["极光", "延时"] },
+  { "name": "纳米布沙海.jpg", "file": "sand.jpg", "tags": ["沙漠", "光影"] },
+  { "name": "落日崖的浪花.jpg", "file": "coast.jpg", "tags": ["海岸", "日落"] },
+  { "name": "太平洋岸 · 浪声与海鸥.mp3", "file": "pacific.mp3", "tags": ["环境音", "海岸"] }
+]

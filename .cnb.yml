@@ -1,0 +1,25 @@
+main:
+  push:
+    - name: Build and publish ZhenYue
+      docker:
+        image: node:24-bookworm-slim
+      services:
+        - docker
+      stages:
+        - name: Build and check the release image
+          script: |
+            set -eu
+            image="${CNB_DOCKER_REGISTRY}/${CNB_REPO_SLUG_LOWERCASE}:main-${CNB_COMMIT}"
+            DOCKER_BUILDKIT=1 docker build --pull --platform linux/amd64 \
+              --build-arg DEBIAN_MIRROR=mirrors.aliyun.com \
+              --build-arg CHECK_RELEASE=1 \
+              --label "org.opencontainers.image.revision=${CNB_COMMIT}" \
+              --label "org.opencontainers.image.source=https://cnb.cool/${CNB_REPO_SLUG_LOWERCASE}" \
+              -t "$image" .
+            docker run --rm --network none "$image" node -e "require('node:fs').accessSync('dist/open-source/source.zip')"
+        - name: Push commit image to CNB
+          script: |
+            set -eu
+            set +x
+            printf '%s' "${CNB_TOKEN}" | docker login --username "${CNB_TOKEN_USER_NAME}" --password-stdin "${CNB_DOCKER_REGISTRY}"
+            docker push "${CNB_DOCKER_REGISTRY}/${CNB_REPO_SLUG_LOWERCASE}:main-${CNB_COMMIT}"

@@ -1,0 +1,149 @@
+.yg-st {
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.yg-st fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.yg-st p { margin: 0; }
+.yg-st strong { font-weight: 600; }
+.yg-st small, .yg-st p.muted {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+.yg-st-tabs, .yg-st-provider, .yg-st-levels, .yg-st-pair {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 8px;
+}
+.yg-st-tabs {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg);
+  border-radius: 11px;
+}
+.yg-st-tabs button, .yg-st-provider button, .yg-st-levels button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 13px;
+  gap: 6px;
+  min-height: 36px;
+  border-radius: 8px;
+  position: relative;
+  transition: background-color .14s ease-out, color .14s ease-out, opacity .14s ease-out;
+}
+.yg-st-tabs button[data-state="active"] {
+  font-weight: 600;
+  color: var(--text);
+  background: var(--raised);
+}
+.yg-st-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 0 4px;
+  min-height: 280px;
+}
+.yg-st-provider button, .yg-st-levels button {
+  background: var(--raised);
+  color: var(--text);
+}
+.yg-st-provider button {
+  flex-direction: column;
+  padding: 16px 4px;
+  gap: 9px;
+  font-size: 13px;
+  border-radius: 12px;
+}
+.yg-st-provider button span {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+.yg-st-provider button[data-state="checked"], .yg-st-levels button[aria-pressed="true"] {
+  color: var(--accent);
+  font-weight: 600;
+  background: color-mix(in srgb, var(--accent) 12%, var(--panel));
+}
+.yg-st-local, .yg-st-job, .yg-st-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.yg-st-local {
+  border-radius: 12px;
+  background: var(--raised);
+  padding: 16px;
+}
+.yg-st-local > svg, .yg-st-job button { flex: none; }
+.yg-st-local small, .yg-st-job small { margin-top: 3px; }
+.yg-st-pair { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.yg-st-field label { display: flex; justify-content: space-between; align-items: center; }
+.yg-st-field label small { font-size: 12px; }
+.yg-st-field > div { position: relative; }
+.yg-st-field .input { width: 100%; }
+.yg-st-field .input:has(+ button) { padding-right: 46px; }
+.yg-st-field .icon-btn { position: absolute; top: 50%; right: 0; transform: translateY(-50%); width: 42px; }
+.yg-st-field .input[aria-invalid="true"] { background: color-mix(in srgb, var(--danger) 11%, var(--bg)); }
+.yg-st-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  min-height: 32px;
+  color: var(--text);
+}
+.yg-st-check input { width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; }
+.yg-st-check + small { margin-top: -10px; }
+.yg-st-job { justify-content: space-between; font-size: 13px; }
+.yg-st-alert { font-size: 13px; color: var(--danger); }
+.yg-st > .yg-st-alert, .yg-st > .yg-st-status { margin-top: 12px; }
+.yg-st-alert button { margin-left: 12px; }
+.yg-st-status { color: var(--muted); font-size: 13px; }
+.yg-st-empty, .yg-st-skeleton {
+  display: grid;
+  gap: 12px;
+  min-height: 260px;
+  align-content: center;
+  justify-items: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+.yg-st-skeleton { animation: yg-st-in .3s ease-out both; }
+.yg-st-skeleton i { display: block; height: 44px; background: var(--raised); border-radius: 10px; width: 100%; }
+.yg-st-spin { animation: yg-st-spin .95s linear infinite; }
+@keyframes yg-st-spin { to { transform: rotate(360deg); } }
+@keyframes yg-st-in { 0%, 90% { opacity: 0; } 100% { opacity: 1; } }
+@media (hover:hover) {
+  .yg-st-tabs button:enabled:hover, .yg-st-provider button:enabled:hover, .yg-st-levels button:enabled:hover {
+    background: var(--hover);
+    color: var(--text);
+  }
+  .yg-st-check:hover { color: var(--accent); }
+}
+.yg-st button:enabled:active, .yg-st-check:active { opacity: .7; }
+@media (max-width:767px) {
+  .yg-st-tabs button, .yg-st-levels button, .yg-st-check, .yg-st-field .icon-btn { min-height: 44px; }
+  .yg-st-provider { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .yg-st-provider button { padding: 12px 4px; flex-direction: row; gap: 6px; }
+  .yg-st-provider button span { position: static; }
+  .yg-st-levels { gap: 4px; }
+  .yg-st-levels button { gap: 2px; padding: 0; }
+  .yg-st-pair { grid-template-columns: minmax(0,1fr); }
+  .yg-st-field .input { font-size: 16px; }
+  .yg-st-field .icon-btn { width: 44px; }
+  .yg-st-check { width: 100%; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .yg-st-spin, .yg-st-skeleton { animation: none; }
+}

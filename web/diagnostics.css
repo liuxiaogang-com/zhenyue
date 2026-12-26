@@ -1,0 +1,27 @@
+.dg {gap:14px;overflow-wrap:anywhere}
+.dg p,.dg small,.dg time,.dg-title span {color:var(--muted);font-size:13px;line-height:1.7}
+.dg p[role=alert] {color:var(--danger)}
+.dg-title,.dg-title strong {display:flex;gap:10px;align-items:center}
+.dg-title strong {min-width:0;font-size:15px}
+.dg-title strong svg {color:var(--accent)}
+.dg-title span {flex:none}
+.dg-title button {margin-left:auto}
+.dg-totals {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;background:var(--bg);padding:18px;border-radius:12px}
+.dg-totals b {display:block;font-size:24px;font-weight:580;font-variant-numeric:tabular-nums}
+.dg form {display:grid;gap:10px;margin-top:8px}
+.dg form label {font-weight:600}
+.dg .input {min-width:0;flex:1}
+.dg h4 {margin-top:10px}
+.dg-result {gap:8px;padding-top:10px}
+.dg-event {display:grid;grid-template-columns:90px minmax(0,1fr);gap:8px;align-items:baseline}
+.dg-event small {display:block}
+.dg-event code {user-select:all}
+@media(max-width:767px){
+  .dg-totals {grid-template-columns:1fr 1fr}
+  .dg .input {font-size:16px}
+  .dg button,.dg .input {min-height:44px;min-width:44px}
+  .dg form .row {flex-wrap:wrap;gap:10px}
+  .dg form .input {flex-basis:100%}
+  .dg form button {width:100%}
+  .dg-result .dg-title {flex-wrap:wrap}
+}

@@ -1,0 +1,6 @@
+services:
+  review:
+    volumes:
+      - argus_sdk:/app/private-data/argus
+volumes:
+  argus_sdk:

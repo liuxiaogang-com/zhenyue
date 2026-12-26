@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="帧阅" viewBox="321 178 328 328">
+  <defs>
+    <linearGradient id="crown" x1="0" x2="1" y1=".5" y2=".7">
+      <stop stop-color="#44f5ce"/><stop offset=".48" stop-color="#23ddec"/><stop offset="1" stop-color="#02a7ff"/>
+    </linearGradient>
+    <linearGradient id="fold" x1=".55" y1=".2" x2=".6" y2="1">
+      <stop stop-color="#008aff"/><stop offset="1" stop-color="#00a0fa"/>
+    </linearGradient>
+    <linearGradient id="base" x1=".02" y1=".28" x2=".96" y2=".48">
+      <stop stop-color="#0576fc"/><stop offset=".58" stop-color="#263af7"/><stop offset="1" stop-color="#3d1bfa"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#fold)" d="M510 274 627 262 638 276Q634 284 621 292L479 384 344 391 330 376Q337 362 354 354Z"/>
+  <path fill="url(#crown)" d="M324 260C324 218 357 192 402 192H590C640 192 662 237 638 276Q504 271 333 304Q324 306 324 298Z"/>
+  <path fill="url(#base)" d="M330 376C458 382 532 369 615 356Q646 350 646 376V406C646 448 614 445 611 483Q610 501 596 490C580 475 568 470 536 470H384Q324 470 324 412V400Q324 386 330 376Z"/>
+</svg>
